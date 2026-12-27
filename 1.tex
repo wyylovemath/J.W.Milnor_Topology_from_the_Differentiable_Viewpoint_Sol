@@ -1,0 +1,722 @@
+\noindent\textbf{Problem 1.}
+Show that the degree of a composition \(g\circ f\) is equal to the
+product \(\deg(g)\deg(f)\).
+
+\begin{proof}[Solution]
+Let \(M,N,P\) be oriented \(n\)-dimensional manifolds without boundary,
+with \(M,N\) compact and \(N,P\) connected. Let \(f\colon M\to N\)
+and \(g\colon N\to P\) be smooth maps.
+
+By Sard's theorem, the sets of critical values of \(g\) and \(g\circ f\)
+have measure zero in \(P\). Thus we may choose \(z\in P\) that is a
+regular value of both maps.
+
+Let \(y\in g^{-1}(z)\). For every \(x\in f^{-1}(y)\), the chain rule gives
+\[
+    d(g\circ f)_x=dg_y\circ df_x.
+\]
+Since \(d(g\circ f)_x\) and \(dg_y\) are isomorphisms, so is \(df_x\).
+Thus every \(y\in g^{-1}(z)\) is a regular value of \(f\).
+
+Write \(\varepsilon_1(x)=\operatorname{sgn}\det(df_x)\) and
+\(\varepsilon_2(y)=\operatorname{sgn}\det(dg_y)\), using positively
+oriented bases. Then
+\begin{align*}
+    \deg(g\circ f)
+    &=\sum_{y\in g^{-1}(z)}\sum_{x\in f^{-1}(y)}
+      \operatorname{sign}(dg_y\circ df_x) \\
+    &=\sum_{y\in g^{-1}(z)}\sum_{x\in f^{-1}(y)}
+      \varepsilon_1(x)\varepsilon_2(y) \\
+    &=\sum_{y\in g^{-1}(z)}\varepsilon_2(y)
+      \left(\sum_{x\in f^{-1}(y)}\varepsilon_1(x)\right) \\
+    &=\sum_{y\in g^{-1}(z)}\varepsilon_2(y)\deg(f)
+      =\deg(g)\deg(f).
+\end{align*}
+where the last equality is by the fact that the degree of \(f\) is independent of the
+choice of regular value.
+\end{proof}
+
+\noindent\textbf{Problem 2.}
+Show that every complex polynomial of degree \(n\) gives rise to a
+smooth map from the Gauss sphere \(\mathbb{S}^2\) to itself of degree \(n\).
+
+\begin{proof}[Solution]
+Let \(P(z)=a_nz^n+\cdots+a_1z+a_0\), with \(a_n\ne 0\).
+Suppose first that \(n\geq 1\). By stereographic projection, we identify
+\(\mathbb{S}^2\) with \(\mathbb{C}\cup\{\infty\}\) and define
+\[
+    f(z):=
+    \begin{cases}
+        P(z),  & z\in\mathbb{C},\\
+        \infty,& z=\infty.
+    \end{cases}
+\]
+It remains to show that \(f\) is smooth and that \(\deg(f)=n\).
+
+\begin{itemize}
+    \item Since \(P\) is a polynomial, \(f\) is smooth on \(\mathbb{C}\).
+    To check smoothness at \(\infty\), use the coordinate \(w=1/z\): Near \(w=1/\infty=0\),
+    the coordinate expression, initially for \(w\ne 0\), is
+    \[
+        w\longmapsto \frac{1}{P(1/w)}
+        =\frac{w^n}{a_n+a_{n-1}w+\cdots+a_0w^n}.
+    \]
+    which is smooth since \(a_n\ne 0\).
+
+    \item Let \(a\in\mathbb{C}\). Note that
+    \[
+        f^{-1}(a)=\{z\in\mathbb{C}\mid P(z)-a=0\}.
+    \]
+    By the fundamental theorem of algebra, \(P(z)-a\) has \(n\) roots
+    counted with multiplicity. Choose a suitable $a$ so that the $n$ roots are distinct.
+    Writing \(P'(z)=u+iv\), the real matrix of \(dP_z\) is
+    \[
+        \begin{pmatrix} u & -v \\ v & u \end{pmatrix}.
+    \]
+    Hence, \(\det(dP_z)=u^2+v^2>0\), so \(P\) preserves orientation
+    at every point of \(f^{-1}(a)\). Therefore \(\deg(f)=n(+1)=n\).
+\end{itemize}
+
+If \(n=0\), extend \(P\) by setting \(f(\infty)=a_0\). This gives a
+constant map, which has degree \(0\).
+\end{proof}
+
+\noindent\textbf{Problem 3.}
+If two maps \(f,g\colon X\to\mathbb{S}^p\) satisfy
+\(\|f(x)-g(x)\|<2\) \(\forall x\in X\), then prove that \(f\) is homotopic
+to \(g\).
+
+\begin{proof}[Solution]
+Fix \(t\in[0,1]\) and \(x\in X\). Since \(\|f(x)\|=\|g(x)\|=1\) and $\| f(x)-g(x)\|<2$,
+we have
+\begin{align*}
+    \|(1-t)f(x)+tg(x)\|^2
+    &=(1-t)^2+t^2+2t(1-t)\langle f(x),g(x)\rangle \\
+    &=1-2t+2t^2+t(1-t)\bigl(2-\|f(x)-g(x)\|^2\bigr) \\
+    &=1-t(1-t)\|f(x)-g(x)\|^2 \\
+    &\geq 1-\tfrac14\|f(x)-g(x)\|^2>0.
+\end{align*}
+Hence the following map is a well-defined homotopy from \(f\) to \(g\):
+\[
+    H\colon X\times[0,1]\to\mathbb{S}^p,\qquad
+    H(x,t):=\frac{(1-t)f(x)+tg(x)}{\|(1-t)f(x)+tg(x)\|}.
+    \qedhere
+\]
+\end{proof}
+
+\noindent\textbf{Problem 4.}
+\quad 1. If \(X\) is compact, show that every continuous map
+\(f\colon X\to\mathbb{S}^p\) can be uniformly approximated by a smooth
+map. 
+
+\noindent 2. If \(f,g\colon X\to\mathbb{S}^p\) are two smooth maps, show that
+they are smoothly homotopic.
+
+\medskip
+\noindent\textit{Solution.}
+\quad 1. Let \(\varepsilon>0\), write \(f=(f_1,\ldots,f_{p+1})\), and set
+\(\delta=\min\{1/2,\varepsilon/2\}\).
+By the Stone--Weierstrass theorem, for each \(i\)
+we may choose a polynomial \(P_i\) such that
+\[
+    \sup_{x\in X}|P_i(x)-f_i(x)|<\frac{\delta}{\sqrt{p+1}}.
+\]
+Set \(P=(P_1,\ldots,P_{p+1})\). Then $\forall x \in X$,
+\[
+\| P(x)- f(x)\|^2= \sum_{i=1}^{p+1} |P_i (x)- f_i(x)|^2 <\delta^2 = \min \{ \frac{1}{4}, \frac{\varepsilon^2}{4} \} \tag{*}
+\]
+Hence, \(\|P(x)\|\geq 1-\|P(x)-f(x)\|>1/2>0\). Thus
+\(g(x):=P(x)/\|P(x)\|\) is a smooth map into \(\mathbb{S}^p\). Moreover,
+\begin{align*}
+    \|g(x)-f(x)\|
+    &\leq \|g(x)-P(x)\|+\|P(x)-f(x)\| \\
+    &=|1-\|P(x)\||+\|P(x)-f(x)\|\\
+    &\leq 2\|P(x)-f(x)\|\overset{(*)}{<} \varepsilon
+\end{align*}
+
+
+\textbf{2.}
+Let \(H\) be a homotopy
+from \(f\) to \(g\). Since $H:X\times [0,1] \to \mathbb{S}^p$ is continuous and $X\times [0,1]$ is compact, then by 1, $\exists$ a smooth map $K:X \times [0,1] \to \mathbb{S}^p$, s.t.:
+\[
+\sup_{(x,t) \in X\times [0,1]} \|K(x,t) -H(x,t)\| <1
+\]
+Hence, $\| K_0-f \|<1$ and $\| K_1-g\|<1$. Thus, by problem 1, $\exists$ smooth homotopies $J$ from $f$ to $K_0$ and $L$ from $g$ to $K_1$. Then we get three piecewise homotopies
+\[
+f \xrightarrow{J} K_0 \xrightarrow{K} K_1 \xrightarrow{L} g
+\]
+
+To join \(J,K,L\) smoothly, define
+\[
+    \lambda(s)=
+    \begin{cases}
+        e^{-1/s}, & s>0,\\
+        0, & s\leq 0,
+    \end{cases}
+    \qquad
+    \rho(s)=
+    \frac{\lambda(s-\tfrac13)}
+         {\lambda(s-\tfrac13)+\lambda(\tfrac23-s)}.
+\]
+Then \(\rho=0\) on \((-\infty,1/3]\) and \(\rho=1\) on \([2/3,\infty)\).
+Set
+\[
+    F(x,t)=
+    \begin{cases}
+        J(x,\rho(3t)),   & 0\leq t\leq\tfrac13,\\
+        K(x,\rho(3t-1)), & \tfrac13\leq t\leq\tfrac23,\\
+        L(x,\rho(3t-2)), & \tfrac23\leq t\leq1.
+    \end{cases}
+\]
+The adjacent formulas agree on a neighborhood of each joining time.
+Thus \(F\) is a smooth homotopy from \(f\) to \(g\).
+
+\noindent\textbf{Problem 5.}
+If \(m<p\), show that every continuous map
+\(f\colon\mathbb{S}^m\to\mathbb{S}^p\) is homotopic to a constant.
+
+\par\noindent\textit{Solution.}\enspace
+Since \(m<p\), every point of \(\mathbb{S}^m\) is critical for \(f\).
+By Sard's theorem, \(f(\mathbb{S}^m)\) has measure zero in \(\mathbb{S}^p\).
+Choose \(a\notin f(\mathbb{S}^m)\), and let
+\(\sigma\colon\mathbb{S}^p\setminus\{a\}\to\mathbb{R}^p\) be
+stereographic projection. Then
+\[
+    H(x,t)=\sigma^{-1}\bigl((1-t)\sigma(f(x))\bigr)
+\]
+is a homotopy from \(f\) to the constant map with value
+\(\sigma^{-1}(0)\).
+\par\medskip
+
+\noindent\textbf{Problem 6.}
+Show that any map \(f\colon\mathbb{S}^n\to\mathbb{S}^n\) of degree
+different from \((-1)^{n+1}\) must have a fixed point.
+
+\par\noindent\textit{Solution.}\enspace
+Suppose on the contrary that \(f(x)\ne x\) for every \(x\). Let \(A(x)=-x\) be the
+antipodal map. Since \(f(x)\) and \(x\) are distinct unit vectors, then
+\[
+    \|f(x)-A(x)\|=\|f(x)+x\|<2.
+\]
+Hence, by Problem 3, \(f\simeq A\), so \(\deg(f)=\deg(A)=(-1)^{n+1}\),
+a contradiction.
+\par\medskip
+
+\noindent\textbf{Problem 7.}
+Show that every map \(f\colon\mathbb{S}^n\to\mathbb{S}^n\) of odd
+degree carries some pair of antipodal points into a pair of antipodal points.
+
+\par\noindent\textit{Solution.}\enspace
+Suppose on the contrary that \(f(-x)\ne-f(x)\) for every \(x\). Then
+\[
+    h(x):=\frac{f(x)+f(-x)}{\|f(x)+f(-x)\|}
+\]
+is well-defined and satisfies \(h(-x)=h(x)\).
+The formula
+\[
+    H(x,t)=\frac{(1-(t/2))f(x)+(t/2) h(x)}{\|(1-(t/2))f(x)+(t/2) h(x)\|}
+\]
+defines a homotopy from \(f\) to \(h\).
+
+An even map \(h\) factors through the quotient
+\(\mathbb{S}^n\to\mathbb{RP}^n\). On top homology with
+\(\mathbb{Z}/2\) coefficients this two-sheeted covering has degree
+\(2\equiv0\pmod 2\). Thus \(\deg(h)\) is even, contradicting
+\(\deg(h)=\deg(f)\).
+\par\medskip
+
+\noindent\textbf{Problem 8.}
+Given smooth manifolds \(M\subset\mathbb{R}^k\) and
+\(N\subset\mathbb{R}^{\ell}\), show that
+\[
+    T_{(x,y)}(M\times N)=T_xM\times T_yN.
+\]
+
+\par\noindent\textit{Solution.}\enspace
+Let \(v\in T_{(x,y)}(M\times N)\). Choose a smooth curve
+\(\gamma=(\alpha,\beta)\) in \(M\times N\) with
+\(\gamma(0)=(x,y)\) and \(\gamma'(0)=v\). Then
+\(v=(\alpha'(0),\beta'(0))\in T_xM\times T_yN\).
+
+Conversely, given \(u\in T_xM\) and \(w\in T_yN\), choose smooth curves
+\(\alpha\) in \(M\) and \(\beta\) in \(N\) with
+\(\alpha(0)=x\), \(\alpha'(0)=u\), \(\beta(0)=y\), and \(\beta'(0)=w\).
+The curve \(t\mapsto(\alpha(t),\beta(t))\) has velocity \((u,w)\)
+at \(t=0\). This proves the reverse inclusion.
+\par\medskip
+
+\noindent\textbf{Problem 9.}
+Let \(f\colon M\to N\) be smooth. Show that its graph
+\[
+    \Gamma=\{(x,y)\in M\times N\mid y=f(x)\}
+\]
+is a smooth manifold and that \(T_{(x,f(x))}\Gamma\) is equal to the graph of
+the linear map \(df_x\).
+
+\par\noindent\textit{Solution.}\enspace
+Define \(i\colon M\to M\times N\) by \(i(x)=(x,f(x))\), i.e.: $i=(\text{id}, f)$, so $i$ is smooth.
+Since its image is \(\Gamma\), and the restriction of the first projection
+to \(\Gamma\) is its continuous inverse, then $i:M \to \Gamma$ is a homeomorphism. Moreover,
+\[
+    di_x(v)=(v,df_x(v)).
+\]
+Thus \(di_x\) is injective, so \(i\) is a smooth embedding.
+In particular, \(\Gamma\) is an embedded submanifold of dimension
+\(\dim M\), and then by problem 8,
+\[
+    T_{(x,f(x))}\Gamma
+    =di_x(T_xM)
+    =\{(v,df_x(v))\mid v\in T_xM\}= \Gamma_{df_x}
+\]
+\par\medskip
+
+\noindent\textbf{Problem 10.}
+Given a smooth \(m\)-manifold \(M\subset\mathbb{R}^k\), show that the \textit{tangent bundle space}
+\[
+    TM=\{(x,v)\in M\times\mathbb{R}^k\mid v\in T_xM\}
+\]
+is a smooth $2m$-manifold. Show that every smooth map \(f\colon M\to N\)
+induces a smooth map \(df\colon TM\to TN\), where $d(\text{identity}) = \text{identity}$ and
+\(d(g\circ f)=dg\circ df\).
+
+\par\noindent\textit{Solution.}\enspace
+Let \(\varphi\colon U\to V\subset M\) be a smooth parametrization,
+where \(U\subset\mathbb{R}^m\) is open. Write \(A(u)=D\varphi(u)\), smooth.
+The columns of \(A(u)\) form a basis of \(T_{\varphi(u)}M\), so
+\[
+    \Phi\colon U\times\mathbb{R}^m\longrightarrow TM|_V,\qquad
+    \Phi(u,a):=(\varphi(u),A(u)a)
+\]
+parametrizes all tangent vectors based in \(V\), with inverse $((x,v) \mapsto x) \circ \varphi^{-1}$. Then for the first statement, it remains to show that the inverse is smooth:
+
+Since \(A(u)\) has full column rank, \(A(u)^T A(u)\) is positively definite.
+Then we can define the left inverse of $A(u)$
+\[
+    B(u)=\bigl(A(u)^T A(u)\bigr)^{-1}A(u)^T.
+\]
+Thus \(\Phi^{-1}(x,v)=(u,B(u)v)\), where \(u=\varphi^{-1}(x)\).
+These parametrizations give \(TM\) the structure of a smooth
+\(2m\)-dimensional manifold.
+
+For the second statement, define
+\(df(x,v)=(f(x),df_x(v))\).
+\par\medskip
+
+\noindent\textbf{Problem 11.}
+Show that the \textit{normal bundle}
+\[
+    E=\{(x,v)\in M\times\mathbb{R}^k\mid v\perp T_xM\}
+\]
+is a smooth manifold. If \(M\) is compact and boundaryless, show
+that, for some \(\varepsilon>0\), the map \(\Phi(x,v)=x+v\) takes the
+\(\varepsilon\)-neighborhood of $M\times \{0\}$ in \(E\)
+diffeomorphically onto the \(\varepsilon\)-neighborhood of \(M\)
+in \(\mathbb{R}^k\).
+
+\par\noindent\textit{Solution.}\enspace
+Keep the notation $\varphi$ and \(A(u)=D\varphi(u)\) from the preceding problem.
+Since every $(x,v)$ in the normal
+bundle $E$ satisfies $v \perp T_xM$, then $E$ is the zero set of
+\[
+    G\colon U\times\mathbb{R}^k\to\mathbb{R}^m,\qquad
+    G(u,v)=A(u)^T v.
+\]
+The derivative in the \(v\)-variable is \(A(u)^T\), which is
+surjective. Thus \(0\) is a regular value of \(G\), and hence \(E\) is a
+smooth manifold of dimension \(m+k-m=k\).
+
+For the second statement, at \((u,0)\) we have \(DG_{(u,0)}(b,w)=A(u)^Tw\).
+Writing \(x=\varphi(u)\), we obtain
+\[
+    T_{(x,0)}E=T_xM\times(T_xM)^\perp.
+\]
+On this space the differential of \(\Phi\) is
+\[
+    d\Phi_{(x,0)}(a,b)=a+b.
+\]
+It is a linear isomorphism by the orthogonal decomposition of
+\(\mathbb{R}^k= T_xM \oplus (T_xM)^\perp\). The inverse function theorem shows that \(\Phi\) is a
+local diffeomorphism near each \((x,0)\) on $M \times \{0\}$.
+
+Let $E_\varepsilon:= \{(x,v) \in E: \|v\|<\varepsilon\}$ be the $\varepsilon$-neighborhood of $M\times \{0\}$ in $E$ and let $N_\varepsilon := \{y \in \mathbb{R}^k: \text{dist} (y,M)< \varepsilon\}$ be the $\varepsilon$-neighborhood of $M$ in $\mathbb{R}^k$.
+
+\noindent\textbf{Claim 1}: $\exists \varepsilon_1>0$, s.t.: $\forall (x,v) \in E_{\varepsilon_1}$, $d\Phi_{x,v}$ is invertible.
+\begin{proof}
+    \textit{of claim 1:} Consider $\mathcal{O}:= \{(x,v) \in E \mid d\Phi_{(x,v)} \text{ is invertible}\}$. Then $M\times \{0\} \subseteq \mathcal{O}$. Moreover, $\mathcal{O}$ is open. Suppose on the contrary that $\forall \varepsilon>0,$ $\exists (x,v) \in E$, s.t.: $\|v\|< \varepsilon$ and $(x,v) \in \mathcal{O}$.
+
+    Pick $\varepsilon=1/j$, with respect to $(x_j,v_j)$. Then $v_j \to 0$. Since $M$ i compact, then $\exists$ convergent subsequence $\{x_{j_k}\} \to x_0 \in M$. Then
+    \[
+    (x_{j_k},v_{j_k}) \to (x_0,0) \in M\times \{0\}
+    \]
+    contradicting the openness of $\mathcal{O}$.
+\end{proof}
+
+\noindent\underline{Injectivity.}
+
+\noindent\textbf{Claim 2}: $\exists \varepsilon_2>0$, s.t.: $\Phi|_{E_{\varepsilon_2}}$ is injective.
+\begin{proof}
+    Suppose on the contrary that \(\Phi\) fails to be injective on every \(E_\varepsilon\).
+For each \(j\), there are two distinct points in \(E_{1/j}\) with the
+same image. Denote them by \((x_j,v_j)\) and \((y_j,w_j)\).
+Since \(x_j+v_j=y_j+w_j\), we have
+\[
+    \|x_j-y_j\|\leq\|w_j\|+\|v_j\|<2/j.
+\]
+By compactness, a subsequence of \(x_j\) converges to some \(x\in M\),
+and the corresponding \(y_j\) also converge to \(x\).
+Both sequences in \(E\) therefore converge to \((x,0)\). For large \(j\)
+they lie in one neighborhood on which \(\xi\) is injective, a
+contradiction. 
+\end{proof}
+\noindent Take $\varepsilon:= \min\{ \varepsilon_1,\varepsilon_2\}$. Then \(\Phi|_{E_\varepsilon}\)
+is injective.
+
+\noindent\underline{Surjectivity.}
+
+\noindent If \(y=\Phi(x,v)=x+v\) with \(\|v\|<\varepsilon\), then
+\(\operatorname{dist}(y,M)\leq\|y-x\| = \|(x+v)-x\|<\varepsilon\). Hence, $\Phi(E_\varepsilon) \subseteq N_\varepsilon$.
+Conversely, take \(y\in N_\varepsilon\). By compactness, some
+\(x\in M\) minimizes \(q\mapsto\|y-q\|^2\). For any \(a\in T_xM\),
+choose a smooth curve \(\gamma\) in \(M\) with \(\gamma(0)=x\) and
+\(\gamma'(0)=a\). The minimum at \(t=0\) gives
+\[
+    0=\left.\frac{d}{dt}\right|_{t=0}\|y-\gamma(t)\|^2
+      =-2\langle y-x,a\rangle.
+\]
+Thus \(y-x\perp T_xM\) and \(\|y-x\|<\varepsilon\), so
+\((x,y-x)\in E_\varepsilon\) and \(\Phi(x,y-x)=y\).
+
+Therefore, \(\Phi\colon E_\varepsilon\to N_\varepsilon\) is a bijective local
+diffeomorphism.
+\par\medskip
+
+\noindent\textbf{Problem 12.}
+Define \(r\colon N_\varepsilon\to M\) by \(r(x+v)=x\). Show that
+\(r(x+v)\) is closer to \(x+v\) than any other point of \(M\).
+Using this retraction \(r\), prove the analogue of Problem~4 in which
+the sphere \(\mathbb{S}^p\) is replaced by \(M\).
+
+\par\noindent\textit{Solution.}\enspace
+Write \(\Phi(x,v)=x+v\) for the normal bundle map of the preceding
+problem, and let \(y=x+v\). Suppose on the contrary that there is a
+point \(p\in M\), \(p\ne x\), such that \(\|y-p\|\le\|v\|\).
+By compactness, \(y\) has a nearest point \(a\in M\), and we may choose
+\(a\ne x\): if \(x\) is a nearest point, then \(p\) is one as well.
+Minimizing the squared distance gives \(y-a\perp T_aM\), and
+\(\|y-a\|\le\|v\|<\varepsilon\). Since
+\[
+    \Phi(a,y-a)=y=\Phi(x,v),
+\]
+the injectivity of \(\Phi\) gives \(a=x\), a contradiction.
+
+For the second assertion, \(r=\operatorname{pr}_M\circ\Phi^{-1}\),
+so \(r\) is a smooth retraction. As in Problem~4, let \(X\) be a compact
+smooth manifold and let \(f\colon X\to M\subseteq\mathbb{R}^k\) be
+continuous. Fix \(\eta>0\) and set \(\delta=\min\{\varepsilon,\eta/2\}\).
+Choose a smooth map \(P\colon X\to\mathbb{R}^k\) with
+\(\|P-f\|_\infty<\delta\). Then \(P(X)\subseteq N_\varepsilon\), so
+\(g:=r\circ P\) is smooth. Since \(g(x)\) is a nearest point of \(M\)
+to \(P(x)\),
+\[
+    \|g(x)-f(x)\|
+    \le\|g(x)-P(x)\|+\|P(x)-f(x)\|
+    \le 2\|P(x)-f(x)\|
+    \le 2\|P-f\|_\infty<2\delta\le\eta.
+\]
+
+Finally, suppose that \(f,g\colon X\to M\) are smooth and that \(H\)
+is a continuous homotopy from \(f\) to \(g\). Apply the same approximation
+to \(H\) on \(X\times[0,1]\) to obtain a smooth \(M\)-valued homotopy
+\(K\) with \(\|K-H\|_\infty<\varepsilon\). Join \(f\) to \(K_0\), and
+\(K_1\) to \(g\), by applying \(r\) to the straight-line segments
+between the corresponding points. These segments lie in \(N_\varepsilon\).
+As in Problem~4, reparametrize the three homotopies to be constant near
+their endpoints and concatenate them. This gives a smooth homotopy from
+\(f\) to \(g\).
+\par\medskip
+
+\noindent\textbf{Problem 13.}
+Given disjoint manifolds \(M,N\subseteq\mathbb{R}^{k+1}\), the
+\emph{linking map} \(\lambda\colon M\times N\to\mathbb{S}^k\) is defined by
+\[
+    \lambda(x,y)=\frac{x-y}{\|x-y\|}.
+\]
+If \(M\) and \(N\) are compact, oriented, and without boundary, with
+\(\dim M=m\), \(\dim N=n\), and \(m+n=k\), then the degree of \(\lambda\)
+is called the \emph{linking number} \(\ell(M,N)\). Prove that
+\[
+    \ell(N,M)=(-1)^{(m+1)(n+1)}\ell(M,N).
+\]
+If \(M\) bounds a compact oriented manifold \(X\) disjoint from \(N\),
+prove that \(\ell(M,N)=0\). Define the linking number for disjoint
+manifolds in \(\mathbb{S}^{m+n+1}\).
+
+\par\noindent\textit{Solution.}\enspace
+Consider \(\tau\colon M\times N\to N\times M\), \((x,y)\mapsto(y,x)\),
+and the antipodal map \(A\colon\mathbb{S}^k\to\mathbb{S}^k\). By definition,
+\[
+    \lambda_{NM}\circ\tau=A\circ\lambda_{MN}.
+\]
+On the left, interchanging the factors moves \(m\) basis vectors past
+\(n\) basis vectors, so the local sign of \(\tau\) is
+\(\varepsilon_\tau=(-1)^{mn}\). On the right, \(\deg(A)=(-1)^{k+1}\).
+Hence
+\[
+    (-1)^{mn}\ell(N,M)=(-1)^{k+1}\ell(M,N).
+\]
+Since \(k=m+n\), this gives the required sign.
+
+For the second assertion, write \(M=\partial X\) with its boundary
+orientation. Since \(\partial N=\emptyset\), we have
+\(\partial(X\times N)=M\times N\). The same formula
+\((x,y)\mapsto(x-y)/\|x-y\|\) extends \(\lambda_{MN}\) to \(X\times N\),
+since \(X\cap N=\emptyset\). By Lemma~1 of Chapter~5, its restriction
+to the boundary has degree zero. Hence \(\ell(M,N)=0\).
+
+For the definition on the sphere, assume \(m,n\ge1\) and put
+\(d:=m+n+1\). The codimensions of \(M\) and \(N\) in \(\mathbb{S}^d\)
+are \(n+1\) and \(m+1\), respectively, both at least two. Choose
+\(q\in\mathbb{S}^d\setminus(M\cup N)\) and an orthonormal basis
+\(b_1,\ldots,b_d\) of \(q^\perp\) such that
+\(\det(q,b_1,\ldots,b_d)>0\). In this basis, stereographic projection
+from \(q\) is
+\[
+    \sigma_q(x):=
+    \frac{(\langle x,b_1\rangle,\ldots,\langle x,b_d\rangle)}
+         {1-\langle x,q\rangle},
+    \qquad x\in\mathbb{S}^d\setminus\{q\}.
+\]
+Define the linking number in \(\mathbb{S}^d\) by
+\[
+    \ell(M,N):=
+    \deg\left(
+        M\times N\longrightarrow\mathbb{S}^{d-1},\quad
+        (x,y)\longmapsto
+        \frac{\sigma_q(x)-\sigma_q(y)}
+             {\|\sigma_q(x)-\sigma_q(y)\|}
+    \right).
+\]
+The complement of \(M\cup N\) is path connected by the codimension
+condition. Moving \(q\) along a path in this complement and choosing an
+oriented orthonormal frame along the path gives a homotopy of linking
+maps. At a fixed \(q\), any two such frames are joined in \(SO(d)\).
+Thus the degree is independent of these choices.
+\par\medskip
+
+\noindent\textbf{Problem 14 (Hopf invariant).}
+Let \(y\ne z\) be regular values of a smooth map
+\(f\colon\mathbb{S}^{2p-1}\to\mathbb{S}^p\). The manifolds
+\(f^{-1}(y)\) and \(f^{-1}(z)\) can be oriented as in Chapter~5.
+Hence their linking number is defined.
+\begin{enumerate}
+    \item Prove that this linking number is locally constant as a
+    function of \(y\).
+    \item If \(y,z\) are also regular values of \(g\) and
+    \(\|f(x)-g(x)\|<\|y-z\|\) for every \(x\), prove that
+    \[
+        \ell(f^{-1}(y),f^{-1}(z))
+        =\ell(g^{-1}(y),f^{-1}(z))
+        =\ell(g^{-1}(y),g^{-1}(z)).
+    \]
+    \item Prove that \(\ell(f^{-1}(y),f^{-1}(z))\) depends only on the
+    homotopy class of \(f\) and is independent of the choice of \(y,z\).
+\end{enumerate}
+This integer \(H(f):=\ell(f^{-1}(y),f^{-1}(z))\) is called the
+\emph{Hopf invariant} of \(f\).
+
+\par\noindent\textit{Solution.}\enspace
+Write \(A_f:=f^{-1}(y)\) and \(B_f:=f^{-1}(z)\).
+As in the spherical construction in Problem~13, take \(p\ge2\).
+
+\medskip
+\noindent\textit{Lemma.}
+Let \(A_0,A_1,B\subseteq\mathbb{S}^{2p-1}\) be compact, oriented
+\((p-1)\)-dimensional submanifolds without boundary. Suppose there are a
+compact oriented \(p\)-manifold \(W\) with
+\(\partial W=A_1\sqcup(-A_0)\) and a smooth map
+\(P\colon W\to\mathbb{S}^{2p-1}\setminus B\) whose restriction to each
+boundary component is the inclusion. Then \(\ell(A_1,B)=\ell(A_0,B)\).
+
+\par\noindent\textit{Proof of the lemma.}\enspace
+Since \(\dim W=p<2p-1\), Sard's theorem gives a point
+\(a\in\mathbb{S}^{2p-1}\setminus(B\cup P(W))\). Write \(\sigma\)
+for stereographic projection from \(a\) as in Problem~13, and define
+\[
+    G\colon W\times B\longrightarrow\mathbb{S}^{2p-2},\qquad
+    G(w,b)=\frac{\sigma(P(w))-\sigma(b)}
+                 {\|\sigma(P(w))-\sigma(b)\|}.
+\]
+Since \(\partial B=\emptyset\),
+\(\partial(W\times B)=(A_1\times B)\sqcup(-(A_0\times B))\).
+By Lemma~1 of Chapter~5,
+\[
+    0=\deg\bigl(G|_{\partial(W\times B)}\bigr)
+     =\ell(A_1,B)-\ell(A_0,B).
+\]
+
+\begin{enumerate}
+\item The critical set of \(f\) is closed in the compact sphere
+\(\mathbb{S}^{2p-1}\), so its image is compact. Hence the regular values
+form an open set. Choose a coordinate ball \(U\) about \(y\) consisting
+of regular values, with \(z\notin U\). For \(y'\in U\), choose a smooth
+path \(\gamma\) in \(U\) from \(y\) to \(y'\), and set
+\[
+    W:=\{(t,x)\in[0,1]\times\mathbb{S}^{2p-1}:f(x)=\gamma(t)\}.
+\]
+In coordinates \(\varphi\) on \(U\), this is the zero set of
+\(F(t,x):=\varphi(f(x))-\varphi(\gamma(t))\).
+The derivative in \(x\) is surjective along \(W\). Thus \(W\) is a
+compact smooth \(p\)-manifold, oriented with boundary
+\(f^{-1}(y')\sqcup(-f^{-1}(y))\).
+The image of \(P(t,x)=x\) is disjoint from \(B_f\). By the lemma,
+\[
+    \ell(A_f,B_f)=\ell(f^{-1}(y'),B_f).
+\]
+This proves local constancy on \(U\). By the symmetry formula in
+Problem~13, the same argument applies when the second fiber varies.
+
+\item Write \(A_g:=g^{-1}(y)\) and \(B_g:=g^{-1}(z)\).
+Suppose on the contrary that \(A_g\cap B_f\ne\emptyset\).
+At a point \(x\) of the intersection,
+\(\|f(x)-g(x)\|=\|z-y\|\), contradicting the strict inequality.
+Thus \(\ell(A_g,B_f)\) is defined.
+
+Since \(\|f(x)-g(x)\|<\|y-z\|\le2\), Problem~3 gives the homotopy
+\[
+    H_t(x)=\frac{(1-t)f(x)+tg(x)}{\|(1-t)f(x)+tg(x)\|}.
+\]
+For fixed \(x\), \(H_t(x)\) lies on the shorter spherical arc from
+\(f(x)\) to \(g(x)\). Hence its distance to either endpoint is at most
+\(\|f(x)-g(x)\|\). In particular,
+\begin{align*}
+    x\in B_f &\implies \|H_t(x)-z\|<\|y-z\|
+                   \implies H_t(x)\ne y,\\
+    x\in A_g &\implies \|H_t(x)-y\|<\|y-z\|
+                   \implies H_t(x)\ne z.
+\end{align*}
+
+The compact set \(H([0,1]\times B_f)\) misses \(y\).
+Choose a small coordinate ball about \(y\) disjoint from this set and
+consisting of regular values of both \(f\) and \(g\). By Sard's theorem,
+choose \(y'\) in this ball that is also a regular value of \(H\).
+The projection of \(H^{-1}(y')\) to \(\mathbb{S}^{2p-1}\) misses \(B_f\).
+Applying part~1 at both endpoints and the lemma to this cobordism gives
+\[
+    \ell(A_f,B_f)
+    =\ell(f^{-1}(y'),B_f)
+    =\ell(g^{-1}(y'),B_f)
+    =\ell(A_g,B_f).
+\]
+Similarly, \(H([0,1]\times A_g)\) misses \(z\). Choosing \(z'\) near
+\(z\) and applying the same argument in the second variable gives
+\(\ell(A_g,B_f)=\ell(A_g,B_g)\).
+
+\item First fix \(y,z\) that are regular values of both \(f\) and \(g\),
+and suppose \(f\simeq g\). By Problem~4, choose a smooth homotopy
+\(F_t\) from \(f\) to \(g\). Put \(d:=\|z-y\|>0\).
+By uniform continuity of \(F\) on \([0,1]\times\mathbb{S}^{2p-1}\),
+there is a partition \(0=t_0<t_1<\cdots<t_s=1\) such that
+\[
+    \|f_{j+1}-f_j\|_\infty<d/3,\qquad f_j:=F_{t_j}.
+\]
+There are only finitely many \(f_j\). By Sard's theorem we may choose
+\(y',z'\) arbitrarily close to \(y,z\), respectively, that are regular
+values of every \(f_j\) and satisfy \(\|y'-z'\|>2d/3\).
+Writing \(L(f;y,z):=\ell(f^{-1}(y),f^{-1}(z))\), parts~1 and~2 give
+\begin{align*}
+    L(f;y,z)
+    &=L(f_0;y',z')=L(f_1;y',z')=\cdots\\
+    &=L(f_s;y',z')=L(g;y,z).
+\end{align*}
+
+Finally, let \((y,z)\) and \((u,v)\) be two ordered pairs of distinct
+regular values of \(f\). Choose an orientation-preserving diffeomorphism
+\(h\colon\mathbb{S}^p\to\mathbb{S}^p\), isotopic to the identity,
+with \(h(y)=u\) and \(h(z)=v\). Then \(h\circ f\simeq f\).
+The fibers of \(h\circ f\) at \(u,v\) are the oriented fibers of \(f\)
+at \(y,z\). By the homotopy invariance just proved,
+\[
+    L(f;y,z)=L(h\circ f;u,v)=L(f;u,v).
+\]
+\end{enumerate}
+\par\medskip
+
+\noindent\textbf{Problem 15.}
+If \(p\) is odd, prove that \(H(f)=0\).
+For a composition
+\(\mathbb{S}^{2p-1}\xrightarrow{f}\mathbb{S}^p
+\xrightarrow{g}\mathbb{S}^p\), prove that
+\(H(g\circ f)=(\deg g)^2H(f)\).
+The \emph{Hopf fibration} \(\pi\colon\mathbb{S}^3\to\mathbb{S}^2\)
+is defined by
+\[
+    \pi(x_1,x_2,x_3,x_4)
+    :=h^{-1}\!\left(\frac{x_1+ix_2}{x_3+ix_4}\right),
+\]
+where \(h\) denotes stereographic projection to the complex plane and
+the quotient is interpreted in \(\mathbb{C}\cup\{\infty\}\).
+Prove that \(H(\pi)=1\).
+
+\par\noindent\textit{Solution.}\enspace
+Choose distinct regular values \(y,z\) of \(f\). By Problems~14 and~13,
+\[
+    H(f)=\ell(f^{-1}(z),f^{-1}(y))
+        =(-1)^{p^2}\ell(f^{-1}(y),f^{-1}(z))=-H(f)
+\]
+when \(p\) is odd. Hence \(2H(f)=0\), so \(H(f)=0\).
+
+For the second assertion, choose distinct regular values \(y,z\) of both
+\(g\) and \(g\circ f\). Write \(g^{-1}(y)=\{u_i\}\) and
+\(g^{-1}(z)=\{v_j\}\). Every \(u_i,v_j\) is a regular value of \(f\)
+by the chain rule. Let \(s_i:=\varepsilon_g(u_i)\) and
+\(t_j:=\varepsilon_g(v_j)\). As oriented manifolds,
+\[
+    (g\circ f)^{-1}(y)=\bigsqcup_i s_i f^{-1}(u_i),\qquad
+    (g\circ f)^{-1}(z)=\bigsqcup_j t_j f^{-1}(v_j).
+\]
+By additivity of the linking number and Problem~14,
+\begin{align*}
+    H(g\circ f)
+    &=\sum_{i,j}s_i t_j\,\ell(f^{-1}(u_i),f^{-1}(v_j))\\
+    &=\left(\sum_i s_i\right)\left(\sum_j t_j\right)H(f)
+     =(\deg g)^2H(f).
+\end{align*}
+
+For the last assertion, take \(0\) and \(\infty\) in the extended
+complex plane. The corresponding fibers are the two coordinate circles
+in \(\mathbb{S}^3\subseteq\mathbb{C}^2\). With their fiber orientations
+they form the positive Hopf link, so
+\[
+    H(\pi)
+    =\ell\bigl((h\circ\pi)^{-1}(0),(h\circ\pi)^{-1}(\infty)\bigr)
+    =\ell\bigl(\{0\}\times\mathbb{S}^1,\mathbb{S}^1\times\{0\}\bigr)
+    =1.
+\]
+\par\medskip
+
+\noindent\textbf{Problem 16.}
+Two submanifolds \(N,N'\) of \(M\) are said to \emph{intersect transversally}
+if \(T_xN+T_xN'=T_xM\) for every \(x\in N\cap N'\).
+In particular, if \(n+n'<m\), where \(n=\dim N\), \(n'=\dim N'\),
+and \(m=\dim M\), then a transverse intersection is empty.
+If \(N\) is a framed submanifold, prove that it can be deformed slightly
+so as to intersect a given \(N'\) transversally. Prove that the resulting
+intersection is a smooth manifold.
+
+\par\noindent\textit{Solution.}\enspace
+% Left blank in the manuscript.
+\par\medskip
+
+\noindent\textbf{Problem 17.}
+Let \(\Pi^p(M)\) denote the set of all framed cobordism classes of
+codimension \(p\) in \(M\). Use transverse intersection to define a
+correspondence
+\[
+    \Pi^p(M)\times\Pi^q(M)\longrightarrow\Pi^{p+q}(M).
+\]
+If \(p\ge m/2+1\), use disjoint union to make \(\Pi^p(M)\) into an
+Abelian group.
+
+\par\noindent\textit{Solution.}\enspace
+% Left blank in the manuscript.
+\par\medskip
